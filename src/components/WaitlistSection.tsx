@@ -112,8 +112,8 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
         isPage ? 'hero-gradient min-h-screen pt-28 pb-20 md:pt-32 lg:pt-36' : 'py-20 md:py-32'
       )}
     >
-      <div className='pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl' />
-      <div className='pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-secondary/10 blur-3xl' />
+      <div className='pointer-events-none absolute -left-48 -top-6 h-[32rem] w-[32rem] glow-orb' />
+      <div className='pointer-events-none absolute -right-48 -bottom-16 h-[32rem] w-[32rem] glow-orb glow-orb-secondary' />
 
       <div className='container relative z-10 mx-auto px-4'>
         <div
