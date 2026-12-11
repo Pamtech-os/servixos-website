@@ -332,6 +332,7 @@ export const pricingPlans: PricingPlan[] = [
       'AI Suggestions (up to 50)',
       'AI Pricing Assistant',
       'AI Contract Generator',
+      'AI Advisor',
       'Invoicing (up to 50)',
       'Client Management (up to 50)',
       'Team Members (up to 10)',
