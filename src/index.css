@@ -148,6 +148,25 @@
     background: hsl(var(--background) / 0.7);
   }
 
+  /*
+   * Soft decorative glow. Uses a radial gradient instead of `filter: blur()`
+   * because iOS WebKit can render large blurred layers as solid black GPU
+   * tiles (visible as a dark box in light mode).
+   */
+  .glow-orb {
+    --glow-color: var(--primary);
+    background-image: radial-gradient(
+      circle closest-side,
+      hsl(var(--glow-color) / var(--glow-strength, 0.1)) 0%,
+      hsl(var(--glow-color) / calc(var(--glow-strength, 0.1) * 0.6)) 45%,
+      hsl(var(--glow-color) / 0) 100%
+    );
+  }
+
+  .glow-orb-secondary {
+    --glow-color: var(--secondary);
+  }
+
   .dark .glass {
     background: hsl(var(--background) / 0.5);
   }

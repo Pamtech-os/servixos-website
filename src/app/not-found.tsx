@@ -4,8 +4,8 @@ import { ArrowLeft, Compass, Home } from 'lucide-react';
 export default function NotFound() {
   return (
     <main className='hero-gradient relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24'>
-      <div className='pointer-events-none absolute -left-28 -top-28 h-80 w-80 rounded-full bg-primary/15 blur-3xl' />
-      <div className='pointer-events-none absolute -right-28 bottom-0 h-80 w-80 rounded-full bg-secondary/15 blur-3xl' />
+      <div className='pointer-events-none absolute -left-44 -top-44 h-[28rem] w-[28rem] glow-orb [--glow-strength:0.15]' />
+      <div className='pointer-events-none absolute -right-44 -bottom-16 h-[28rem] w-[28rem] glow-orb glow-orb-secondary [--glow-strength:0.15]' />
 
       <section className='glass card-shadow relative z-10 w-full max-w-2xl rounded-3xl border p-8 text-center md:p-12'>
         <div className='mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl gradient-bg text-primary-foreground'>
