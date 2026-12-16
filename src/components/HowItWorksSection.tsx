@@ -5,15 +5,18 @@ import * as m from 'framer-motion/m';
 import { Rocket, UserPlus, Wand2 } from 'lucide-react';
 
 import SectionHeading from '@/components/shared/SectionHeading';
-import { howItWorksSteps } from '@/content/home';
+import { howItWorksIcons } from '@/content/home';
+import { useI18n } from '@/i18n/LanguageProvider';
 
-const stepIcons: Record<(typeof howItWorksSteps)[number]['icon'], LucideIcon> = {
+const stepIcons: Record<(typeof howItWorksIcons)[number], LucideIcon> = {
   userPlus: UserPlus,
   wand2: Wand2,
   rocket: Rocket,
 };
 
 export default function HowItWorksSection() {
+  const { t } = useI18n();
+
   return (
     <section
       id='how-it-works'
@@ -29,10 +32,10 @@ export default function HowItWorksSection() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeading
-            badge='How It Works'
-            title='Getting Started Is'
-            highlight='Simple'
-            description='From first step to daily operations-with Servix OS guiding the way.'
+            badge={t.howItWorks.badge}
+            title={t.howItWorks.title}
+            highlight={t.howItWorks.highlight}
+            description={t.howItWorks.description}
             badgeClassName='bg-accent/10 text-accent'
             className='mb-16'
           />
@@ -41,12 +44,12 @@ export default function HowItWorksSection() {
         <div className='relative mx-auto grid max-w-5xl gap-8 md:grid-cols-3'>
           <div className='pointer-events-none absolute left-0 right-0 top-16 hidden h-0.5 gradient-bg md:block' />
 
-          {howItWorksSteps.map((step, index) => {
-            const Icon = stepIcons[step.icon];
+          {t.howItWorks.steps.map((step, index) => {
+            const Icon = stepIcons[howItWorksIcons[index]];
 
             return (
               <m.article
-                key={step.num}
+                key={index}
                 initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -57,7 +60,7 @@ export default function HowItWorksSection() {
                   <Icon size={28} />
                 </div>
                 <span className='mb-2 font-display text-sm font-bold text-primary'>
-                  {step.num}
+                  {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className='mb-2 font-display text-lg font-bold md:text-xl'>
                   {step.title}

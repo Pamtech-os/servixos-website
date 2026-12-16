@@ -4,9 +4,11 @@ import * as m from 'framer-motion/m';
 import { ShieldCheck } from 'lucide-react';
 
 import SectionHeading from '@/components/shared/SectionHeading';
-import { beginnerFrictionPoints } from '@/content/home';
+import { useI18n } from '@/i18n/LanguageProvider';
 
 export default function BeginnerSection() {
+  const { t } = useI18n();
+
   return (
     <section id='beginner-friendly' className='py-20 md:py-32'>
       <div className='container mx-auto px-4'>
@@ -17,10 +19,10 @@ export default function BeginnerSection() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeading
-            badge='No Experience Needed'
-            title='You Don’t Need To Be a Business Expert'
-            highlight='To Start'
-            description="Most people who want to become entrepreneurs aren't stuck because they lack ambition. They're stuck because they don't know what to do next."
+            badge={t.beginner.badge}
+            title={t.beginner.title}
+            highlight={t.beginner.highlight}
+            description={t.beginner.description}
             badgeClassName='bg-primary/10 text-primary'
             className='mb-16'
           />
@@ -35,16 +37,16 @@ export default function BeginnerSection() {
             className='rounded-2xl border bg-card p-6 md:p-8'
           >
             <h3 className='mb-4 font-display text-lg font-bold md:text-xl'>
-              Sound familiar?
+              {t.beginner.frictionTitle}
             </h3>
             <ul className='flex flex-col gap-3'>
-              {beginnerFrictionPoints.map((point) => (
+              {t.beginner.frictionPoints.map((point) => (
                 <li
-                  key={point.text}
+                  key={point}
                   className='flex items-start gap-3 text-sm text-muted-foreground md:text-base'
                 >
                   <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground/50' />
-                  {point.text}
+                  {point}
                 </li>
               ))}
             </ul>
@@ -59,12 +61,10 @@ export default function BeginnerSection() {
           >
             <ShieldCheck size={28} className='mb-4' />
             <h3 className='mb-2 font-display text-lg font-bold md:text-xl'>
-              You stay in control
+              {t.beginner.controlTitle}
             </h3>
             <p className='text-sm leading-relaxed text-primary-foreground/90 md:text-base'>
-              Servix OS gives you structure and guidance at every step-from choosing a
-              direction to running daily operations-while you stay fully in control of
-              every decision.
+              {t.beginner.controlText}
             </p>
           </m.div>
         </div>

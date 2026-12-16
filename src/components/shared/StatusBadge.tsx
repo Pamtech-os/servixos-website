@@ -1,12 +1,8 @@
-import type { FeatureStatus } from '@/content/home';
-import { cn } from '@/lib/utils';
+'use client';
 
-const STATUS_LABEL: Record<FeatureStatus, string> = {
-  available: 'Available now',
-  'in-development': 'In development',
-  planned: 'Planned',
-  prototype: 'Prototype preview',
-};
+import type { FeatureStatus } from '@/content/home';
+import { useI18n } from '@/i18n/LanguageProvider';
+import { cn } from '@/lib/utils';
 
 const STATUS_CLASSNAME: Record<FeatureStatus, string> = {
   available: 'bg-primary/10 text-primary',
@@ -22,6 +18,8 @@ export default function StatusBadge({
   status: FeatureStatus;
   className?: string;
 }) {
+  const { t } = useI18n();
+
   return (
     <span
       className={cn(
@@ -30,7 +28,7 @@ export default function StatusBadge({
         className,
       )}
     >
-      {STATUS_LABEL[status]}
+      {t.common.status[status]}
     </span>
   );
 }

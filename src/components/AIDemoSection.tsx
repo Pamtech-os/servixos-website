@@ -3,9 +3,11 @@
 import * as m from 'framer-motion/m';
 
 import SectionHeading from '@/components/shared/SectionHeading';
-import { aiDemoSteps } from '@/content/home';
+import { useI18n } from '@/i18n/LanguageProvider';
 
 export default function AIDemoSection() {
+  const { t } = useI18n();
+
   return (
     <section id='demo' className='relative overflow-hidden py-20 md:py-32'>
       <div className='pointer-events-none absolute inset-0 bg-muted/30' />
@@ -18,28 +20,28 @@ export default function AIDemoSection() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeading
-            badge='See It In Action'
-            title='From Insight to Action-'
-            highlight='Not Just Advice'
-            description="Here's how the Servix OS AI engine is designed to support a real situation: an overdue invoice."
+            badge={t.aiDemo.badge}
+            title={t.aiDemo.title}
+            highlight={t.aiDemo.highlight}
+            description={t.aiDemo.description}
             badgeClassName='bg-accent/10 text-accent'
             className='mb-16'
           />
         </m.div>
 
         <div className='mx-auto max-w-2xl'>
-          <ol className='relative flex flex-col gap-8 border-l border-border pl-8'>
-            {aiDemoSteps.map((step, index) => (
+          <ol className='relative flex flex-col gap-8 border-s border-border ps-8'>
+            {t.aiDemo.steps.map((step, index) => (
               <m.li
-                key={step.num}
+                key={index}
                 initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
                 className='relative'
               >
-                <span className='absolute -left-[42px] top-0 flex h-8 w-8 items-center justify-center rounded-full gradient-bg font-display text-xs font-bold text-primary-foreground'>
-                  {step.num}
+                <span className='absolute -start-[42px] top-0 flex h-8 w-8 items-center justify-center rounded-full gradient-bg font-display text-xs font-bold text-primary-foreground'>
+                  {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className='mb-1 font-display text-lg font-bold md:text-xl'>
                   {step.title}
@@ -52,8 +54,7 @@ export default function AIDemoSection() {
           </ol>
 
           <p className='mt-10 text-center text-sm text-muted-foreground'>
-            This walkthrough reflects how Servix OS is designed to work today. You can
-            always edit, approve, or ignore any AI suggestion or draft.
+            {t.aiDemo.note}
           </p>
         </div>
       </div>

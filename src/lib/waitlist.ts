@@ -1,13 +1,8 @@
-import type { WaitlistPersona } from '@/content/home';
+import type { WaitlistPersonaValue } from '@/content/home';
 
 // Called straight from the browser: the backend rate-limits per visitor IP,
 // so proxying through our server would make every visitor share one limit.
 const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? '').replace(/\/+$/, '');
-
-const GENERIC_ERROR_MESSAGE =
-  "We couldn't add you to the waitlist right now. Please try again in a moment.";
-const UNSUBSCRIBE_ERROR_MESSAGE = "We couldn't unsubscribe you right now. Please try again in a moment.";
-const RATE_LIMIT_MESSAGE = 'Too many attempts. Please wait a minute and try again.';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const FIRST_NAME_MAX_LENGTH = 50;
@@ -16,7 +11,7 @@ export const EMAIL_MAX_LENGTH = 254;
 export type WaitlistSignup = {
   firstName: string;
   email: string;
-  persona: WaitlistPersona['value'];
+  persona: WaitlistPersonaValue | '';
 };
 
 export type WaitlistResult = {
@@ -31,27 +26,42 @@ type WaitlistResponse = {
   message?: string;
 };
 
-export class WaitlistError extends Error {}
+// Codes rather than sentences, so the page can show them in the visitor's language.
+export type WaitlistErrorCode = 'generic' | 'rateLimit';
+
+export type WaitlistValidationError =
+  | 'firstNameRequired'
+  | 'firstNameTooLong'
+  | 'emailRequired'
+  | 'emailTooLong'
+  | 'emailInvalid'
+  | 'personaRequired';
+
+export class WaitlistError extends Error {
+  constructor(
+    readonly code: WaitlistErrorCode,
+    // The API's own explanation, in English, when it gave one.
+    readonly serverMessage?: string
+  ) {
+    super(serverMessage || code);
+  }
+}
 
 // Mirrors the API's rules so obvious mistakes never cost a request; the API re-validates.
-export function validateWaitlistSignup(signup: WaitlistSignup): string | null {
-  if (!signup.firstName) return 'First name is required';
-  if (signup.firstName.length > FIRST_NAME_MAX_LENGTH) {
-    return `First name must be at most ${FIRST_NAME_MAX_LENGTH} characters`;
-  }
-  if (!signup.email) return 'Email address is required';
-  if (signup.email.length > EMAIL_MAX_LENGTH) {
-    return `Email address must be at most ${EMAIL_MAX_LENGTH} characters`;
-  }
-  if (!EMAIL_PATTERN.test(signup.email)) return 'Please enter a valid email address';
-  if (!signup.persona) return 'Please tell us what best describes you';
+export function validateWaitlistSignup(signup: WaitlistSignup): WaitlistValidationError | null {
+  if (!signup.firstName) return 'firstNameRequired';
+  if (signup.firstName.length > FIRST_NAME_MAX_LENGTH) return 'firstNameTooLong';
+  if (!signup.email) return 'emailRequired';
+  if (signup.email.length > EMAIL_MAX_LENGTH) return 'emailTooLong';
+  if (!EMAIL_PATTERN.test(signup.email)) return 'emailInvalid';
+  if (!signup.persona) return 'personaRequired';
   return null;
 }
 
 export async function unsubscribeFromWaitlist(token: string): Promise<void> {
   if (!API_BASE_URL) {
     console.error('[waitlist] NEXT_PUBLIC_API_BASE_URL is not set.');
-    throw new WaitlistError(UNSUBSCRIBE_ERROR_MESSAGE);
+    throw new WaitlistError('generic');
   }
 
   let response: Response;
@@ -63,24 +73,24 @@ export async function unsubscribeFromWaitlist(token: string): Promise<void> {
       body: JSON.stringify({ token }),
     });
   } catch {
-    throw new WaitlistError(UNSUBSCRIBE_ERROR_MESSAGE);
+    throw new WaitlistError('generic');
   }
 
   if (response.status === 429) {
-    throw new WaitlistError(RATE_LIMIT_MESSAGE);
+    throw new WaitlistError('rateLimit');
   }
 
   const result = (await response.json().catch(() => null)) as WaitlistResponse | null;
 
   if (!response.ok || !result?.success) {
-    throw new WaitlistError(result?.message || UNSUBSCRIBE_ERROR_MESSAGE);
+    throw new WaitlistError('generic', result?.message);
   }
 }
 
 export async function joinWaitlist(signup: WaitlistSignup): Promise<WaitlistResult> {
   if (!API_BASE_URL) {
     console.error('[waitlist] NEXT_PUBLIC_API_BASE_URL is not set.');
-    throw new WaitlistError(GENERIC_ERROR_MESSAGE);
+    throw new WaitlistError('generic');
   }
 
   let response: Response;
@@ -92,7 +102,7 @@ export async function joinWaitlist(signup: WaitlistSignup): Promise<WaitlistResu
       body: JSON.stringify(signup),
     });
   } catch {
-    throw new WaitlistError(GENERIC_ERROR_MESSAGE);
+    throw new WaitlistError('generic');
   }
 
   const result = (await response.json().catch(() => null)) as WaitlistResponse | null;
@@ -102,12 +112,12 @@ export async function joinWaitlist(signup: WaitlistSignup): Promise<WaitlistResu
   }
 
   if (response.status === 429) {
-    throw new WaitlistError(RATE_LIMIT_MESSAGE);
+    throw new WaitlistError('rateLimit');
   }
 
   if (!response.ok || !result?.success) {
-    throw new WaitlistError(result?.message || GENERIC_ERROR_MESSAGE);
+    throw new WaitlistError('generic', result?.message);
   }
 
-  return { alreadyJoined: false, message: result.message || "You're on the list!" };
+  return { alreadyJoined: false, message: result.message || '' };
 }

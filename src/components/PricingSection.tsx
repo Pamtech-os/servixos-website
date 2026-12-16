@@ -6,6 +6,8 @@ import { Check } from 'lucide-react';
 
 import SectionHeading from '@/components/shared/SectionHeading';
 import { pricingPlans } from '@/content/home';
+import { format } from '@/i18n/format';
+import { useI18n } from '@/i18n/LanguageProvider';
 import { cn } from '@/lib/utils';
 
 const YEARLY_DISCOUNT_RATE = 0.2;
@@ -14,6 +16,7 @@ const YEARLY_DISCOUNT_PERCENT = YEARLY_DISCOUNT_RATE * 100;
 type BillingCycle = 'monthly' | 'annual';
 
 export default function PricingSection() {
+  const { t } = useI18n();
   const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
   const isAnnual = billingCycle === 'annual';
 
@@ -34,10 +37,10 @@ export default function PricingSection() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeading
-            badge='Pricing'
-            title='Simple, Transparent'
-            highlight='Pricing'
-            description='Start free. Scale as you grow. No hidden fees.'
+            badge={t.pricing.badge}
+            title={t.pricing.title}
+            highlight={t.pricing.highlight}
+            description={t.pricing.description}
             badgeClassName='bg-secondary/10 text-secondary'
             className='mb-16'
           />
@@ -56,7 +59,7 @@ export default function PricingSection() {
               )}
               aria-pressed={!isAnnual}
             >
-              Monthly
+              {t.pricing.monthly}
             </button>
             <button
               type='button'
@@ -69,7 +72,7 @@ export default function PricingSection() {
               )}
               aria-pressed={isAnnual}
             >
-              Yearly
+              {t.pricing.yearly}
             </button>
           </div>
         </div>
@@ -83,14 +86,17 @@ export default function PricingSection() {
           aria-hidden={!isAnnual}
         >
           <p className='text-sm font-semibold text-secondary'>
-            Save {YEARLY_DISCOUNT_PERCENT}% with annual billing
+            {format(t.pricing.saveAnnual, { percent: YEARLY_DISCOUNT_PERCENT })}
           </p>
         </div>
 
         <div className='mx-auto grid max-w-5xl gap-8 lg:grid-cols-3'>
-          {pricingPlans.map((plan, index) => (
+          {pricingPlans.map((plan, index) => {
+            const copy = t.pricing.plans[plan.key];
+
+            return (
             <m.article
-              key={plan.name}
+              key={plan.key}
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-70px' }}
@@ -104,11 +110,11 @@ export default function PricingSection() {
             >
               {plan.popular ? (
                 <span className='absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-card px-4 py-1 text-xs font-bold text-foreground shadow'>
-                  Most Popular
+                  {t.pricing.mostPopular}
                 </span>
               ) : null}
 
-              <h3 className='font-display text-xl font-bold'>{plan.name}</h3>
+              <h3 className='font-display text-xl font-bold'>{copy.name}</h3>
               <p
                 className={cn(
                   'mt-1 text-sm',
@@ -117,11 +123,11 @@ export default function PricingSection() {
                     : 'text-muted-foreground',
                 )}
               >
-                {plan.description}
+                {copy.description}
               </p>
 
               <div className='my-6 flex items-baseline gap-1'>
-                <span className='font-display text-5xl font-bold'>
+                <span className='font-display text-5xl font-bold' dir='ltr'>
                   ${displayedPrices[index]}
                 </span>
                 <span
@@ -132,7 +138,7 @@ export default function PricingSection() {
                       : 'text-muted-foreground',
                   )}
                 >
-                  /{isAnnual ? 'year' : 'month'}
+                  /{isAnnual ? t.pricing.perYear : t.pricing.perMonth}
                 </span>
               </div>
               {isAnnual ? (
@@ -144,12 +150,12 @@ export default function PricingSection() {
                       : 'text-muted-foreground',
                   )}
                 >
-                  {YEARLY_DISCOUNT_PERCENT}% off annual plan
+                  {format(t.pricing.annualDiscount, { percent: YEARLY_DISCOUNT_PERCENT })}
                 </p>
               ) : null}
 
               <ul className='mb-8 flex flex-1 flex-col gap-3'>
-                {plan.features.map((feature) => (
+                {copy.features.map((feature) => (
                   <li key={feature} className='flex items-start gap-2 text-sm'>
                     <Check size={16} className='mt-0.5 shrink-0' />
                     {feature}
@@ -168,10 +174,11 @@ export default function PricingSection() {
                     : 'gradient-bg text-primary-foreground',
                 )}
               >
-                {plan.cta}
+                {t.common.joinWaitlist}
               </m.a>
             </m.article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

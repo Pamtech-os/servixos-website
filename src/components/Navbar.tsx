@@ -10,7 +10,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import servixLogo from '@/assets/servix-logo.png';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { navLinks } from '@/content/home';
+import { useI18n } from '@/i18n/LanguageProvider';
 import { useScrollThreshold } from '@/hooks/use-scroll-threshold';
 import { cn } from '@/lib/utils';
 
@@ -19,6 +21,7 @@ const MOBILE_MENU_CLOSE_DELAY_MS = 280;
 
 export default function Navbar() {
   const router = useRouter();
+  const { t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const scrolled = useScrollThreshold(20);
 
@@ -101,7 +104,7 @@ export default function Navbar() {
         <Link href='/' className='flex items-center gap-2 md:gap-2.5'>
           <Image
             src={servixLogo}
-            alt='Servix OS Logo'
+            alt={t.common.logoAlt}
             className='h-8 w-8 md:h-9 md:w-9 xl:h-10 xl:w-10'
             width={40}
             height={40}
@@ -112,40 +115,44 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className='hidden items-center gap-5 lg:flex xl:gap-8'>
+        <div className='hidden items-center gap-4 lg:flex xl:gap-8'>
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(event) => handleNavClick(event, link.href)}
-              className='text-sm font-medium text-muted-foreground transition-colors hover:text-foreground lg:text-[15px]'
+              className='text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:text-[15px]'
             >
-              {link.label}
+              {t.nav[link.key]}
             </a>
           ))}
-          <button
-            type='button'
-            onClick={toggleTheme}
-            aria-label='Toggle theme'
-            className='rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
-          >
-            <Sun size={18} className='hidden dark:block' />
-            <Moon size={18} className='block dark:hidden' />
-          </button>
+          <div className='flex items-center gap-1'>
+            <LanguageSwitcher />
+            <button
+              type='button'
+              onClick={toggleTheme}
+              aria-label={t.common.toggleTheme}
+              className='rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
+            >
+              <Sun size={18} className='hidden dark:block' />
+              <Moon size={18} className='block dark:hidden' />
+            </button>
+          </div>
           <a
             href='#waitlist'
             onClick={(event) => handleNavClick(event, '#waitlist')}
-            className='gradient-bg rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105 xl:px-5'
+            className='gradient-bg rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap text-primary-foreground transition-transform hover:scale-105 xl:px-5'
           >
-            Join the Waitlist
+            {t.common.joinWaitlist}
           </a>
         </div>
 
-        <div className='flex items-center gap-2 lg:hidden'>
+        <div className='flex items-center gap-1 lg:hidden'>
+          <LanguageSwitcher />
           <button
             type='button'
             onClick={toggleTheme}
-            aria-label='Toggle theme'
+            aria-label={t.common.toggleTheme}
             className='rounded-full p-2 text-muted-foreground'
           >
             <Sun size={18} className='hidden dark:block' />
@@ -154,7 +161,7 @@ export default function Navbar() {
           <button
             type='button'
             onClick={() => setIsOpen((prev) => !prev)}
-            aria-label='Toggle menu'
+            aria-label={t.common.toggleMenu}
             aria-expanded={isOpen}
             className='rounded-full p-2 text-foreground'
           >
@@ -180,7 +187,7 @@ export default function Navbar() {
                   onClick={(event) => handleNavClick(event, link.href, true)}
                   className='text-base font-medium text-muted-foreground transition-colors hover:text-foreground'
                 >
-                  {link.label}
+                  {t.nav[link.key]}
                 </a>
               ))}
               <a
@@ -188,7 +195,7 @@ export default function Navbar() {
                 onClick={(event) => handleNavClick(event, '#waitlist', true)}
                 className='gradient-bg mt-2 rounded-full px-5 py-2.5 text-center text-sm font-semibold text-primary-foreground'
               >
-                Join the Waitlist
+                {t.common.joinWaitlist}
               </a>
             </div>
           </m.div>
