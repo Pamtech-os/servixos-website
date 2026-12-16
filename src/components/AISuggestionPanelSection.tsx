@@ -5,9 +5,12 @@ import * as m from 'framer-motion/m';
 import BrowserChrome from '@/components/shared/BrowserChrome';
 import SectionHeading from '@/components/shared/SectionHeading';
 import StatusBadge from '@/components/shared/StatusBadge';
-import { suggestionCards } from '@/content/home';
+import { useI18n } from '@/i18n/LanguageProvider';
+// import { suggestionCards } from '@/content/home';
 
 export default function AISuggestionPanelSection() {
+  const { t } = useI18n();
+
   return (
     <section id='ai-suggestions' className='relative overflow-hidden py-20 md:py-32'>
       <div className='pointer-events-none absolute inset-0 bg-muted/30' />
@@ -20,10 +23,10 @@ export default function AISuggestionPanelSection() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeading
-            badge='AI Suggestion Panel'
-            title='Suggestions You Can'
-            highlight='Act On'
-            description="AI Insights tell you what's happening in your business. The Suggestion Panel is where Servix OS tells you what to do about it-and helps you do it."
+            badge={t.suggestions.badge}
+            title={t.suggestions.title}
+            highlight={t.suggestions.highlight}
+            description={t.suggestions.description}
             badgeClassName='bg-primary/10 text-primary'
             className='mb-10'
           />

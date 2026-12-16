@@ -1,11 +1,16 @@
+'use client';
+
 import Image from 'next/image';
 
 import servixLogo from '@/assets/servix-logo.png';
 import CookieSettingsButton from '@/components/CookieSettingsButton';
 import { footerLinkGroups, socialLinks } from '@/content/home';
+import { format } from '@/i18n/format';
+import { useI18n } from '@/i18n/LanguageProvider';
 import { META_PIXEL_ID } from '@/lib/meta-pixel';
 
 export default function Footer() {
+  const { t } = useI18n();
   const year = new Date().getFullYear();
 
   return (
@@ -24,24 +29,23 @@ export default function Footer() {
               <span className='font-display text-lg font-bold'>Servix OS</span>
             </div>
             <p className='max-w-sm text-sm leading-relaxed text-muted-foreground'>
-              The AI-powered platform that helps you start, run, and grow your
-              business-all in one place.
+              {t.footer.tagline}
             </p>
           </div>
 
           {footerLinkGroups.map((group) => (
-            <div key={group.heading}>
+            <div key={group.key}>
               <h4 className='mb-4 font-display text-sm font-bold'>
-                {group.heading}
+                {t.footer.groups[group.key]}
               </h4>
               <ul className='flex flex-col gap-2.5'>
                 {group.links.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.key}>
                     <a
                       href={link.href}
                       className='text-sm text-muted-foreground transition-colors hover:text-foreground'
                     >
-                      {link.label}
+                      {t.footer.links[link.key]}
                     </a>
                   </li>
                 ))}
@@ -52,7 +56,7 @@ export default function Footer() {
 
         <div className='mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row'>
           <p className='text-xs text-muted-foreground'>
-            © {year} Servix OS. All rights reserved.
+            {format(t.footer.copyright, { year })}
           </p>
           <div className='flex gap-6'>
             {META_PIXEL_ID ? <CookieSettingsButton /> : null}

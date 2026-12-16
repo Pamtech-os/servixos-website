@@ -6,7 +6,9 @@ import { Loader2, MailCheck, MailX } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 
 import { ContactLink } from '@/components/shared/LegalContent';
-import { unsubscribeFromWaitlist } from '@/lib/waitlist';
+import { rich } from '@/i18n/format';
+import { useI18n } from '@/i18n/LanguageProvider';
+import { unsubscribeFromWaitlist, WaitlistError, type WaitlistErrorCode } from '@/lib/waitlist';
 
 type UnsubscribeStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -16,8 +18,11 @@ const headingClassName = 'font-display text-2xl font-bold md:text-3xl';
 
 export default function UnsubscribeCard() {
   const token = useSearchParams().get('token');
+  const { t, locale } = useI18n();
   const [status, setStatus] = useState<UnsubscribeStatus>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [error, setError] = useState<{ code: WaitlistErrorCode; serverMessage?: string } | null>(
+    null
+  );
 
   // Waits for a click because email scanners open links automatically.
   const handleUnsubscribe = async () => {
@@ -27,9 +32,11 @@ export default function UnsubscribeCard() {
     try {
       await unsubscribeFromWaitlist(token);
       setStatus('success');
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+    } catch (caught) {
+      setError(
+        caught instanceof WaitlistError
+          ? { code: caught.code, serverMessage: caught.serverMessage }
+          : { code: 'generic' }
       );
       setStatus('error');
     }
@@ -41,10 +48,9 @@ export default function UnsubscribeCard() {
         <div className={iconClassName}>
           <MailX size={26} />
         </div>
-        <h1 className={headingClassName}>Use the link in your email</h1>
+        <h1 className={headingClassName}>{t.unsubscribe.noTokenTitle}</h1>
         <p className='mt-3 text-muted-foreground'>
-          To unsubscribe, select the unsubscribe link in any email from Servix OS, or email{' '}
-          <ContactLink /> and we&apos;ll remove you.
+          {rich(t.unsubscribe.noTokenText, { email: <ContactLink /> })}
         </p>
       </>
     );
@@ -56,11 +62,8 @@ export default function UnsubscribeCard() {
         <div className={iconClassName}>
           <MailCheck size={26} />
         </div>
-        <h1 className={headingClassName}>You&apos;re unsubscribed</h1>
-        <p className='mt-3 text-muted-foreground'>
-          We&apos;ve removed your details from the waitlist and won&apos;t send you any more
-          waitlist emails.
-        </p>
+        <h1 className={headingClassName}>{t.unsubscribe.successTitle}</h1>
+        <p className='mt-3 text-muted-foreground'>{t.unsubscribe.successText}</p>
       </div>
     );
   }
@@ -72,18 +75,17 @@ export default function UnsubscribeCard() {
       <div className={iconClassName}>
         <MailX size={26} />
       </div>
-      <h1 className={headingClassName}>Unsubscribe from Servix OS?</h1>
-      <p className='mt-3 text-muted-foreground'>
-        This removes your details from the waitlist and stops our waitlist emails. You can join
-        again at any time.
-      </p>
+      <h1 className={headingClassName}>{t.unsubscribe.title}</h1>
+      <p className='mt-3 text-muted-foreground'>{t.unsubscribe.text}</p>
 
-      {status === 'error' ? (
+      {status === 'error' && error ? (
         <p
           role='alert'
           className='mt-5 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive dark:text-red-300'
         >
-          {errorMessage} You can also email <ContactLink /> and we&apos;ll remove you.
+          {/* The API answers in English, so only English visitors see its own wording. */}
+          {(locale === 'en' && error.serverMessage) || t.unsubscribe.errors[error.code]}{' '}
+          {rich(t.unsubscribe.errorSuffix, { email: <ContactLink /> })}
         </p>
       ) : null}
 
@@ -95,10 +97,10 @@ export default function UnsubscribeCard() {
       >
         {isSubmitting ? (
           <>
-            <Loader2 size={18} className='animate-spin' /> Unsubscribing…
+            <Loader2 size={18} className='animate-spin' /> {t.unsubscribe.submitting}
           </>
         ) : (
-          'Unsubscribe'
+          t.unsubscribe.button
         )}
       </button>
     </>

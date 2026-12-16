@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { ArrowLeft, Compass, Home } from 'lucide-react';
 
-export default function NotFound() {
+import { getI18n } from '@/i18n/server';
+
+export default async function NotFound() {
+  const { t } = await getI18n();
+
   return (
     <main className='hero-gradient relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24'>
       <div className='pointer-events-none absolute -left-44 -top-44 h-[28rem] w-[28rem] glow-orb [--glow-strength:0.15]' />
@@ -13,14 +17,13 @@ export default function NotFound() {
         </div>
 
         <p className='font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary'>
-          Error 404
+          {t.notFound.label}
         </p>
         <h1 className='mt-3 font-display text-4xl font-bold md:text-5xl'>
-          This Page Took a <span className='gradient-text'>Wrong Turn</span>
+          {t.notFound.title} <span className='gradient-text'>{t.notFound.highlight}</span>
         </h1>
         <p className='mx-auto mt-4 max-w-xl text-base text-muted-foreground md:text-lg'>
-          The page you are looking for does not exist or may have been moved.
-          Let&apos;s get you back to something useful.
+          {t.notFound.text}
         </p>
 
         <div className='mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row'>
@@ -29,14 +32,14 @@ export default function NotFound() {
             className='gradient-bg inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105'
           >
             <Home size={16} />
-            Back to Home
+            {t.notFound.home}
           </Link>
           <Link
             href='/#features'
             className='inline-flex items-center gap-2 rounded-full border bg-card px-6 py-3 text-sm font-semibold transition-shadow hover:card-shadow-hover'
           >
-            <ArrowLeft size={16} />
-            Explore Features
+            <ArrowLeft size={16} className='rtl:rotate-180' />
+            {t.notFound.explore}
           </Link>
         </div>
       </section>

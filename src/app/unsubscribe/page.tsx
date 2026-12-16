@@ -6,15 +6,20 @@ import Navbar from '@/components/Navbar';
 import ScrollToTop from '@/components/ScrollToTop';
 import MotionProvider from '@/components/shared/MotionProvider';
 import UnsubscribeCard from '@/components/UnsubscribeCard';
+import { getI18n } from '@/i18n/server';
 
-export const metadata: Metadata = {
-  title: 'Unsubscribe',
-  description: 'Unsubscribe from Servix OS waitlist emails.',
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+
+  return {
+    title: t.unsubscribe.metaTitle,
+    description: t.unsubscribe.metaDescription,
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
 
 export default function UnsubscribePage() {
   return (

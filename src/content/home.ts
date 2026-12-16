@@ -1,227 +1,154 @@
-export type NavLink = {
-  label: string;
-  href: string;
-};
+// Page structure only: icons, links, prices, and keys into the dictionaries in
+// src/i18n/dictionaries, which hold every visitor-facing string.
 
-export const navLinks: NavLink[] = [
-  { label: 'AI Engine', href: '#ai-engine' },
-  { label: 'Platform', href: '#journey' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Waitlist', href: '/waitlist' },
+export type NavKey = 'aiEngine' | 'platform' | 'howItWorks' | 'pricing' | 'faq' | 'waitlist';
+
+export const navLinks: { key: NavKey; href: string }[] = [
+  { key: 'aiEngine', href: '#ai-engine' },
+  { key: 'platform', href: '#journey' },
+  { key: 'howItWorks', href: '#how-it-works' },
+  { key: 'pricing', href: '#pricing' },
+  { key: 'faq', href: '#faq' },
+  { key: 'waitlist', href: '/waitlist' },
 ];
 
-export type WaitlistPersona = {
-  value: 'aspiring_founder' | 'has_idea' | 'business_owner' | 'exploring';
-  label: string;
-};
+// Sent to the API as-is, so these values never change with the language.
+export const waitlistPersonaValues = [
+  'aspiring_founder',
+  'has_idea',
+  'business_owner',
+  'exploring',
+] as const;
 
-export const waitlistPersonas: WaitlistPersona[] = [
-  {
-    value: 'aspiring_founder',
-    label: "I want to start a business but don't know what to start.",
-  },
-  {
-    value: 'has_idea',
-    label: 'I have a business idea and want to get started.',
-  },
-  {
-    value: 'business_owner',
-    label: 'I already run a business.',
-  },
-  {
-    value: 'exploring',
-    label: "I'm interested in exploring Servix OS.",
-  },
-];
-
-export const waitlistPerks: string[] = [
-  'Early access before public launch',
-  'Launch updates and product previews',
-  'Help shape what we build next',
-];
+export type WaitlistPersonaValue = (typeof waitlistPersonaValues)[number];
 
 export type FeatureStatus = 'available' | 'in-development' | 'planned' | 'prototype';
 
-export type AIEngineStep = {
+export type AIEngineStepKey =
+  | 'understand'
+  | 'prioritize'
+  | 'guide'
+  | 'execute'
+  | 'track'
+  | 'improve';
+
+export const aiEngineSteps: {
+  key: AIEngineStepKey;
   icon: 'brain' | 'listChecks' | 'compass' | 'zap' | 'activity' | 'refreshCw';
-  title: string;
-  description: string;
   status: FeatureStatus;
-};
-
-export const aiEngineSteps: AIEngineStep[] = [
-  {
-    icon: 'brain',
-    title: 'Understand',
-    description:
-      'Learns the details of your business-what you sell, who you serve, and how you operate.',
-    status: 'available',
-  },
-  {
-    icon: 'listChecks',
-    title: 'Prioritize',
-    description:
-      'Looks at your operations and surfaces what actually needs your attention right now.',
-    status: 'available',
-  },
-  {
-    icon: 'compass',
-    title: 'Guide',
-    description:
-      "Recommends the next step in plain language, so you're never stuck wondering what to do.",
-    status: 'available',
-  },
-  {
-    icon: 'zap',
-    title: 'Execute',
-    description:
-      'Drafts or prepares the action for you-an invoice follow-up, a contract, a next step-ready for your approval.',
-    status: 'available',
-  },
-  {
-    icon: 'activity',
-    title: 'Track',
-    description:
-      'Keeps an eye on what happens after action is taken-payments, replies, and results.',
-    status: 'available',
-  },
-  {
-    icon: 'refreshCw',
-    title: 'Improve',
-    description:
-      'Learns from outcomes over time to make sharper recommendations the next time around.',
-    status: 'in-development',
-  },
+}[] = [
+  { key: 'understand', icon: 'brain', status: 'available' },
+  { key: 'prioritize', icon: 'listChecks', status: 'available' },
+  { key: 'guide', icon: 'compass', status: 'available' },
+  { key: 'execute', icon: 'zap', status: 'available' },
+  { key: 'track', icon: 'activity', status: 'available' },
+  { key: 'improve', icon: 'refreshCw', status: 'in-development' },
 ];
 
-export type JourneyItem = {
-  title: string;
-  description: string;
-  status: FeatureStatus;
-};
+export type JourneyStageKey = 'discover' | 'run' | 'grow';
 
-export type JourneyStage = {
-  key: 'discover' | 'run' | 'grow';
-  badge: string;
-  title: string;
-  description: string;
-  items: JourneyItem[];
-};
+export const journeyStages: {
+  key: JourneyStageKey;
+  // Each status lines up with the stage's items in the dictionary, in order.
+  itemStatuses: FeatureStatus[];
+}[] = [
+  { key: 'discover', itemStatuses: ['available', 'available', 'available'] },
+  { key: 'run', itemStatuses: ['available', 'available', 'available'] },
+  { key: 'grow', itemStatuses: ['available', 'available', 'planned'] },
+];
 
-export const journeyStages: JourneyStage[] = [
+export const howItWorksIcons = ['userPlus', 'wand2', 'rocket'] as const;
+
+export type PricingPlanKey = 'starter' | 'growth' | 'pro';
+
+export const pricingPlans: { key: PricingPlanKey; price: number; popular: boolean }[] = [
+  { key: 'starter', price: 29, popular: false },
+  { key: 'growth', price: 79, popular: true },
+  { key: 'pro', price: 100, popular: false },
+];
+
+export type FooterGroupKey = 'product' | 'company' | 'legal';
+
+export type FooterLinkKey =
+  | 'aiEngine'
+  | 'aiSuggestionPanel'
+  | 'platform'
+  | 'pricing'
+  | 'howItWorks'
+  | 'faq'
+  | 'joinWaitlist'
+  | 'about'
+  | 'blog'
+  | 'careers'
+  | 'contact'
+  | 'privacy'
+  | 'terms'
+  | 'cookies';
+
+export const footerLinkGroups: {
+  key: FooterGroupKey;
+  links: { key: FooterLinkKey; href: string }[];
+}[] = [
   {
-    key: 'discover',
-    badge: 'Stage 1',
-    title: 'Discover & Start',
-    description:
-      "Explore business ideas, shape a concept, and set up your foundations-even if you're starting from zero.",
-    items: [
-      {
-        title: 'AI Business Discovery',
-        description:
-          'Explore ideas and opportunities based on your interests, skills, and what the market is asking for.',
-        status: 'available',
-      },
-      {
-        title: 'Guided Business Setup',
-        description:
-          'Answer a few questions and get a working business foundation-structure, basics, and a plan to follow.',
-        status: 'available',
-      },
-      {
-        title: 'AI Website Builder',
-        description: 'Launch a professional, ready-to-go website without writing code.',
-        status: 'available',
-      },
+    key: 'product',
+    links: [
+      { key: 'aiEngine', href: '/#ai-engine' },
+      { key: 'aiSuggestionPanel', href: '/#ai-suggestions' },
+      { key: 'platform', href: '/#journey' },
+      { key: 'pricing', href: '/#pricing' },
+      { key: 'howItWorks', href: '/#how-it-works' },
+      { key: 'faq', href: '/#faq' },
+      { key: 'joinWaitlist', href: '/waitlist' },
     ],
   },
   {
-    key: 'run',
-    badge: 'Stage 2',
-    title: 'Run',
-    description:
-      'Keep operations, customers, jobs, invoices, and contracts connected in one workspace-with daily AI guidance.',
-    items: [
-      {
-        title: 'Online Office',
-        description: 'Manage jobs, customers, and day-to-day operations from a single workspace.',
-        status: 'available',
-      },
-      {
-        title: 'Invoicing & Contracts',
-        description: 'Create and send professional invoices and contracts in minutes.',
-        status: 'available',
-      },
-      {
-        title: 'Client & Team Management',
-        description: 'Track customers, collaborate with your team, and stay organized as you grow.',
-        status: 'available',
-      },
+    key: 'company',
+    links: [
+      { key: 'about', href: '#' },
+      { key: 'blog', href: '#' },
+      { key: 'careers', href: '#' },
+      { key: 'contact', href: '#' },
     ],
   },
   {
-    key: 'grow',
-    badge: 'Stage 3',
-    title: 'Grow',
-    description:
-      'Spot opportunities, sharpen performance, attract more customers, and make better decisions-with AI pointing the way.',
-    items: [
-      {
-        title: 'AI Insights & Suggestions',
-        description: 'Understand how your business is doing and get recommended next steps.',
-        status: 'available',
-      },
-      {
-        title: 'AI Pricing & Contract Assistance',
-        description: 'Get help pricing jobs and generating contracts that protect you.',
-        status: 'available',
-      },
-      {
-        title: 'Ads Manager',
-        description: 'Plan and manage customer-acquisition campaigns from inside Servix OS.',
-        status: 'planned',
-      },
+    key: 'legal',
+    links: [
+      { key: 'privacy', href: '/privacy' },
+      { key: 'terms', href: '/terms' },
+      { key: 'cookies', href: '/privacy#cookies' },
     ],
   },
 ];
 
-export type AIDemoStep = {
-  num: string;
-  title: string;
-  description: string;
-};
-
-export const aiDemoSteps: AIDemoStep[] = [
+export const socialLinks = [
   {
-    num: '01',
-    title: 'Identify',
-    description: 'Servix OS notices an invoice is overdue.',
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61595776550041',
   },
-  {
-    num: '02',
-    title: 'Explain',
-    description:
-      "It explains why it matters-cash flow impact, how late it is, and the customer's history.",
-  },
-  {
-    num: '03',
-    title: 'Prepare',
-    description: 'It drafts a friendly follow-up message to the customer, ready to send.',
-  },
-  {
-    num: '04',
-    title: 'Approve',
-    description: "You review it, make any edits, and approve it-you're always the one in control.",
-  },
-  {
-    num: '05',
-    title: 'Track',
-    description: 'Once sent, Servix OS tracks whether the customer responded or paid.',
-  },
+  { label: 'Instagram', href: 'https://www.instagram.com/servixos.official/' },
+  { label: 'Twitter', href: 'https://x.com/ServixOS' },
+  // { label: 'LinkedIn', href: '#' },
 ];
 
+export function getHomeStructuredData(description: string, planNames: Record<PricingPlanKey, string>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Servix OS',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description,
+    offers: pricingPlans.map((plan) => ({
+      '@type': 'Offer',
+      name: planNames[plan.key],
+      price: plan.price,
+      priceCurrency: 'USD',
+    })),
+  };
+}
+
+// Not shown on the site right now (their sections are commented out), so they
+// stay English-only until they come back.
 export type SuggestionCard = {
   tag: string;
   problem: string;
@@ -249,111 +176,6 @@ export const suggestionCards: SuggestionCard[] = [
     problem: "3 repeat customers haven't booked in 60+ days",
     whyItMatters: 'Customers who go quiet for two months rarely come back without a nudge.',
     action: 'Send a personalized check-in message to each customer.',
-  },
-];
-
-export type BeginnerPoint = {
-  text: string;
-};
-
-export const beginnerFrictionPoints: BeginnerPoint[] = [
-  { text: "I don't know what business to start" },
-  { text: "I don't know where to begin" },
-  { text: "I'm afraid of making a costly mistake" },
-  { text: "I don't know what to do next, day to day" },
-];
-
-export type HowItWorksStep = {
-  num: string;
-  icon: 'userPlus' | 'wand2' | 'rocket';
-  title: string;
-  description: string;
-};
-
-export const howItWorksSteps: HowItWorksStep[] = [
-  {
-    num: '01',
-    icon: 'userPlus',
-    title: 'Tell Servix OS About You',
-    description:
-      'Create your account in seconds and share a bit about yourself or your business idea-no jargon required.',
-  },
-  {
-    num: '02',
-    icon: 'wand2',
-    title: 'Get Your Plan & Setup',
-    description:
-      'Servix OS helps shape a plan and sets up your foundation-website, documents, and workflows-ready for you to review.',
-  },
-  {
-    num: '03',
-    icon: 'rocket',
-    title: 'Run and Grow With Guidance',
-    description:
-      'Go live and keep going. Every day, your AI engine highlights what matters and helps you act on it.',
-  },
-];
-
-export type PricingPlan = {
-  name: string;
-  price: number;
-  description: string;
-  features: string[];
-  cta: string;
-  popular: boolean;
-};
-
-export const pricingPlans: PricingPlan[] = [
-  {
-    name: 'Starter',
-    price: 29,
-    description:
-      'Launch with the essentials-guided business setup, job tracking, invoicing, and client management with built-in AI assistance.',
-    features: [
-      'AI Business Setup',
-      'Jobs Management (up to 10)',
-      'Invoicing (up to 10)',
-      'Client Management (up to 10)',
-      'AI Insights',
-      'AI Suggestions (up to 5)',
-      'Team Members (1)',
-      'Support Center',
-    ],
-    cta: 'Join the Waitlist',
-    popular: false,
-  },
-  {
-    name: 'Growth',
-    price: 79,
-    description:
-      'Built for growing teams-unlock more automation, smarter pricing and contracts, and higher limits to run more jobs and invoices.',
-    features: [
-      'Everything in Starter +',
-      'AI Suggestions (up to 50)',
-      'AI Pricing Assistant',
-      'AI Contract Generator',
-      'AI Advisor',
-      'Invoicing (up to 50)',
-      'Client Management (up to 50)',
-      'Team Members (up to 10)',
-    ],
-    cta: 'Join the Waitlist',
-    popular: true,
-  },
-  {
-    name: 'Pro',
-    price: 100,
-    description:
-      'For scale and operations-unlimited usage, advanced AI support, and streamlined workflows built for high-volume teams.',
-    features: [
-      'Everything in Growth +',
-      'AI Suggestions (unlimited)',
-      'Invoicing (unlimited)',
-      'Client Management (unlimited)',
-      'Team Members (unlimited)',
-    ],
-    cta: 'Join the Waitlist',
-    popular: false,
   },
 ];
 
@@ -391,166 +213,3 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export type FAQ = {
-  q: string;
-  a: string;
-};
-
-export const faqs: FAQ[] = [
-  {
-    q: 'What is Servix OS?',
-    a: 'Servix OS is an AI entrepreneurship platform. Whether you already run a business or are still deciding what to build, it helps you discover opportunities, start your business, run day-to-day operations, and grow-all with one connected AI engine guiding you along the way.',
-  },
-  {
-    q: "I don't know what business to start-can Servix OS still help?",
-    a: "Yes. Servix OS is designed to help you explore ideas and opportunities before you've decided what to build, not just run a business you already have.",
-  },
-  {
-    q: 'How is this different from Shopify or Amazon?',
-    a: 'Unlike Shopify (which helps you build a store) or Amazon (which helps you sell products), Servix OS helps you run the entire business with AI support-from discovering an idea to daily operations and decision-making.',
-  },
-  {
-    q: 'Who is this for?',
-    a: 'People who want to become entrepreneurs but don’t know where to start, as well as existing service business owners, e-commerce sellers, freelancers, and small teams who want to save time.',
-  },
-  {
-    q: 'Do I need business experience to use this?',
-    a: 'No. Servix OS is designed so that anyone can start and run a business, even with little to no prior experience.',
-  },
-  {
-    q: 'What does the AI engine actually do?',
-    a: 'Your AI engine understands your business, prioritizes what needs attention, guides you on next steps, helps prepare actions like follow-ups or contracts, tracks the results, and is continually being improved to learn from outcomes over time.',
-  },
-  {
-    q: 'Is the AI running my business completely?',
-    a: 'No. You are always in control. The AI acts like a guide or advisor, helping you make smarter and faster decisions.',
-  },
-  {
-    q: "Can I override the AI's decisions?",
-    a: 'Yes. You can edit, approve, or ignore any AI suggestion or draft at any time.',
-  },
-  {
-    q: 'Can I start an online store on this platform?',
-    a: "Yes. You can create and manage an online store similar to what you'd build on Shopify, but with AI assistance built in.",
-  },
-  {
-    q: 'Does it help me find products to sell?',
-    a: 'Yes. Servix OS can suggest product ideas, trends, and opportunities to help you get started faster.',
-  },
-  {
-    q: 'Does it handle orders and customers?',
-    a: 'Yes. You can manage orders, track sales, and communicate with customers-all from one dashboard.',
-  },
-  {
-    q: 'Can I run a service business too?',
-    a: 'Yes. You can manage bookings, clients, team members, and projects inside your online office.',
-  },
-  {
-    q: 'Can my team use this platform?',
-    a: 'Yes. You can add team members, assign roles, and collaborate within your business workspace.',
-  },
-  {
-    q: 'How much does it cost?',
-    a: 'We offer flexible subscription plans based on your needs, with options for individuals, growing businesses, and teams.',
-  },
-  {
-    q: 'Is there a free trial?',
-    a: 'Yes. You can try Servix OS before committing to a paid plan.',
-  },
-  {
-    q: 'Will my business data be secure?',
-    a: 'Servix OS will use industry-standard security practices to keep your data safe.',
-  },
-  {
-    q: 'Will I own my business and data?',
-    a: 'Yes. You will fully own your business, customers, and data at all times.',
-  },
-  {
-    q: 'How do I get started?',
-    a: 'Join the waitlist today. Once early access opens, you will be able to sign up and follow the guided setup, and Servix OS will help you shape and launch your business step by step.',
-  },
-  {
-    q: 'What makes Servix OS unique?',
-    a: 'Most platforms give you tools. Servix OS gives you a single AI engine that understands your business and helps you run it-from your first idea to day-to-day growth.',
-  },
-];
-
-export type FooterLinkGroup = {
-  heading: string;
-  links: {
-    label: string;
-    href: string;
-  }[];
-};
-
-export const footerLinkGroups: FooterLinkGroup[] = [
-  {
-    heading: 'Product',
-    links: [
-      { label: 'AI Engine', href: '/#ai-engine' },
-      { label: 'AI Suggestion Panel', href: '/#ai-suggestions' },
-      { label: 'Platform', href: '/#journey' },
-      { label: 'Pricing', href: '/#pricing' },
-      { label: 'How It Works', href: '/#how-it-works' },
-      { label: 'FAQ', href: '/#faq' },
-      { label: 'Join the Waitlist', href: '/waitlist' },
-    ],
-  },
-  {
-    heading: 'Company',
-    links: [
-      { label: 'About', href: '#' },
-      { label: 'Blog', href: '#' },
-      { label: 'Careers', href: '#' },
-      { label: 'Contact', href: '#' },
-    ],
-  },
-  {
-    heading: 'Legal',
-    links: [
-      { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Terms of Service', href: '/terms' },
-      { label: 'Cookie Policy', href: '/privacy#cookies' },
-    ],
-  },
-];
-
-export const socialLinks = [
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/profile.php?id=61595776550041',
-  },
-  { label: 'Instagram', href: 'https://www.instagram.com/servixos.official/' },
-  { label: 'Twitter', href: 'https://x.com/ServixOS' },
-  // { label: 'LinkedIn', href: '#' },
-];
-
-export const homeStructuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Servix OS',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
-  description:
-    'AI entrepreneurship platform that helps you discover a business idea, start, run, and grow a business-all in one place.',
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'Starter',
-      price: 29,
-      priceCurrency: 'USD',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Growth',
-      price: 79,
-      priceCurrency: 'USD',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Pro',
-      price: 100,
-      priceCurrency: 'USD',
-    },
-  ],
-} as const;
