@@ -5,6 +5,7 @@ import { ArrowRight, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
 import BrowserChrome from '@/components/shared/BrowserChrome';
+import { useI18n } from '@/i18n/LanguageProvider';
 
 const fadeUp = {
   initial: { opacity: 0, y: 32 },
@@ -27,6 +28,7 @@ const heroBubbles = [
 ];
 
 export default function HeroSection() {
+  const { t } = useI18n();
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -124,7 +126,7 @@ export default function HeroSection() {
               className='mb-6 flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary'
             >
               <Sparkles size={14} />
-              AI Entrepreneurship Operating System
+              {t.hero.badge}
             </m.div>
 
             <m.h1
@@ -133,8 +135,8 @@ export default function HeroSection() {
               animate={fadeUp.animate}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Start, Run and Grow a Business{' '}
-              <span className='gradient-text'>With AI by Your Side</span>
+              {t.hero.title}{' '}
+              <span className='gradient-text'>{t.hero.highlight}</span>
             </m.h1>
 
             <m.p
@@ -143,9 +145,7 @@ export default function HeroSection() {
               animate={fadeUp.animate}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
-              Servix OS helps you discover business opportunities, build your business, understand
-              what needs to happen next, and take action-all through one connected AI-powered
-              platform, even if you have little to no business experience.
+              {t.hero.description}
             </m.p>
 
             <div className='mt-7 flex flex-col gap-4 sm:flex-row'>
@@ -155,7 +155,7 @@ export default function HeroSection() {
                 whileTap={{ scale: 0.97 }}
                 className='gradient-bg glow-shadow inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold text-primary-foreground'
               >
-                Join the Waitlist <ArrowRight size={18} />
+                {t.common.joinWaitlist} <ArrowRight size={18} className='rtl:rotate-180' />
               </m.a>
               <m.a
                 href='#ai-engine'
@@ -163,7 +163,7 @@ export default function HeroSection() {
                 whileTap={{ scale: 0.97 }}
                 className='inline-flex items-center justify-center gap-2 rounded-full border bg-card px-8 py-3.5 text-base font-semibold transition-shadow hover:card-shadow-hover'
               >
-                See the AI Engine in Action
+                {t.hero.secondaryCta}
               </m.a>
             </div>
 
@@ -175,15 +175,15 @@ export default function HeroSection() {
             >
               <div className='flex items-center gap-2 text-sm text-muted-foreground'>
                 <UserCheck size={16} className='text-primary' />
-                No business experience required
+                {t.hero.trust.noExperience}
               </div>
               <div className='flex items-center gap-2 text-sm text-muted-foreground'>
                 <Sparkles size={16} className='text-primary' />
-                AI-guided every step
+                {t.hero.trust.guided}
               </div>
               <div className='flex items-center gap-2 text-sm text-muted-foreground'>
                 <ShieldCheck size={16} className='text-primary' />
-                You stay in control
+                {t.hero.trust.control}
               </div>
             </m.div>
           </m.div>
@@ -207,7 +207,7 @@ export default function HeroSection() {
                   poster='/servix-onboarding-poster.jpg'
                   width={1600}
                   height={900}
-                  aria-label='Servix OS onboarding walkthrough'
+                  aria-label={t.hero.videoLabel}
                   className='relative z-10 block h-auto w-full'
                 >
                   <source src='/videos/servix-onboarding.mp4' type='video/mp4' />

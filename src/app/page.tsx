@@ -13,14 +13,22 @@ import ScrollToTop from '@/components/ScrollToTop';
 import WaitlistSection from '@/components/WaitlistSection';
 import MotionProvider from '@/components/shared/MotionProvider';
 // import TestimonialsSection from '@/components/TestimonialsSection';
-import { homeStructuredData } from '@/content/home';
+import { getHomeStructuredData } from '@/content/home';
+import { getI18n } from '@/i18n/server';
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { t } = await getI18n();
+  const structuredData = getHomeStructuredData(t.meta.structuredDataDescription, {
+    starter: t.pricing.plans.starter.name,
+    growth: t.pricing.plans.growth.name,
+    pro: t.pricing.plans.pro.name,
+  });
+
   return (
     <main>
       <script
         type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <MotionProvider>
         <Navbar />

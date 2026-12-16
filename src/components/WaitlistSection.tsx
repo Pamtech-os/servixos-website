@@ -17,8 +17,9 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-import type { WaitlistPersona } from '@/content/home';
-import { waitlistPerks, waitlistPersonas } from '@/content/home';
+import { waitlistPersonaValues, type WaitlistPersonaValue } from '@/content/home';
+import { format, rich } from '@/i18n/format';
+import { useI18n } from '@/i18n/LanguageProvider';
 import { trackWaitlistLead } from '@/lib/meta-pixel';
 import { cn } from '@/lib/utils';
 import {
@@ -26,6 +27,9 @@ import {
   FIRST_NAME_MAX_LENGTH,
   joinWaitlist,
   validateWaitlistSignup,
+  WaitlistError,
+  type WaitlistErrorCode,
+  type WaitlistValidationError,
 } from '@/lib/waitlist';
 
 type WaitlistSectionProps = {
@@ -35,13 +39,19 @@ type WaitlistSectionProps = {
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
+// Kept as codes so the message follows the visitor if they switch language.
+type FormError =
+  | { kind: 'validation'; code: WaitlistValidationError }
+  | { kind: 'api'; code: WaitlistErrorCode; serverMessage?: string };
+
 const inputClassName =
   'w-full rounded-xl border bg-background/70 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-60 md:text-[15px]';
 
 export default function WaitlistSection({ variant = 'section' }: WaitlistSectionProps) {
   const formId = useId();
+  const { t, locale } = useI18n();
   const [status, setStatus] = useState<SubmitStatus>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [formError, setFormError] = useState<FormError | null>(null);
   const [submittedName, setSubmittedName] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [alreadyJoined, setAlreadyJoined] = useState(false);
@@ -61,12 +71,12 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
     const signup = {
       firstName: String(formData.get('firstName') ?? '').trim(),
       email: String(formData.get('email') ?? '').trim(),
-      persona: String(formData.get('persona') ?? '') as WaitlistPersona['value'],
+      persona: String(formData.get('persona') ?? '') as WaitlistPersonaValue | '',
     };
 
     const validationError = validateWaitlistSignup(signup);
     if (validationError) {
-      setErrorMessage(validationError);
+      setFormError({ kind: 'validation', code: validationError });
       setStatus('error');
       return;
     }
@@ -87,21 +97,33 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
 
     isSubmittingRef.current = true;
     setStatus('submitting');
-    setErrorMessage('');
+    setFormError(null);
 
     try {
-      const result = await joinWaitlist(signup);
+      const result = await joinWaitlist({ ...signup, persona: signup.persona as WaitlistPersonaValue });
       showSuccess(result.message, result.alreadyJoined);
       // Only new signups count as conversions, not repeat emails or the honeypot path.
       if (!result.alreadyJoined) trackWaitlistLead();
     } catch (error) {
-      setErrorMessage(
-        error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+      setFormError(
+        error instanceof WaitlistError
+          ? { kind: 'api', code: error.code, serverMessage: error.serverMessage }
+          : { kind: 'api', code: 'generic' }
       );
       setStatus('error');
     } finally {
       isSubmittingRef.current = false;
     }
+  };
+
+  const getErrorMessage = (error: FormError) => {
+    if (error.kind === 'validation') {
+      const max = error.code === 'firstNameTooLong' ? FIRST_NAME_MAX_LENGTH : EMAIL_MAX_LENGTH;
+      return format(t.waitlist.errors[error.code], { max });
+    }
+    // The API answers in English, so only English visitors see its own wording.
+    if (locale === 'en' && error.serverMessage) return error.serverMessage;
+    return t.waitlist.errors[error.code];
   };
 
   return (
@@ -123,7 +145,7 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
           )}
         >
           <m.div
-            className='flex flex-col items-center text-center lg:items-start lg:text-left'
+            className='flex flex-col items-center text-center lg:items-start lg:text-start'
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
@@ -131,21 +153,19 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
           >
             <span className='mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary'>
               <Sparkles size={14} />
-              Early Access Waitlist
+              {t.waitlist.badge}
             </span>
 
             <Heading className='font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl'>
-              Your Business Journey <span className='gradient-text'>Starts Here.</span>
+              {t.waitlist.title} <span className='gradient-text'>{t.waitlist.highlight}</span>
             </Heading>
 
             <p className='mt-5 max-w-xl text-lg text-muted-foreground'>
-              You don&apos;t need to know everything about business to start one. Servix OS is
-              building a smarter way to discover, start, run, and grow a business with AI by your
-              side.
+              {t.waitlist.description}
             </p>
 
-            <ul className='mt-8 flex flex-col gap-3 text-left'>
-              {waitlistPerks.map((perk) => (
+            <ul className='mt-8 flex flex-col gap-3 text-start'>
+              {t.waitlist.perks.map((perk) => (
                 <li key={perk} className='flex items-center gap-3 text-sm md:text-base'>
                   <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-full gradient-bg text-primary-foreground'>
                     <Check size={14} strokeWidth={3} />
@@ -179,21 +199,20 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
                     {alreadyJoined ? <MailCheck size={26} /> : <PartyPopper size={26} />}
                   </div>
                   <h3 className='font-display text-2xl font-bold'>
-                    {alreadyJoined ? 'Good news, you’re already in' : 'Welcome aboard'}
+                    {alreadyJoined ? t.waitlist.alreadyIn : t.waitlist.welcome}
                     {submittedName ? `, ${submittedName}` : ''}!
                   </h3>
                   <p className='mt-3 max-w-sm text-muted-foreground'>
                     {alreadyJoined
-                      ? "This email is already on the Servix OS waitlist, so there's nothing more to do. We'll let you know when early access becomes available."
-                      : successMessage ||
-                        "You're on the list! We'll keep you updated on ServixOS and let you know when early access becomes available."}
+                      ? t.waitlist.alreadyText
+                      : (locale === 'en' && successMessage) || t.waitlist.successText}
                   </p>
                   <button
                     type='button'
                     onClick={() => setStatus('idle')}
                     className='mt-6 text-sm font-semibold text-primary hover:underline'
                   >
-                    Sign up someone else
+                    {t.waitlist.signUpAnother}
                   </button>
                 </m.div>
               ) : (
@@ -208,23 +227,23 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
                 >
                   <div>
                     <h3 className='font-display text-xl font-bold md:text-2xl'>
-                      Join the Waitlist
+                      {t.waitlist.formTitle}
                     </h3>
                     <p className='mt-1.5 text-sm text-muted-foreground'>
-                      Be among the first to experience Servix OS. Sign up for early-access updates.
+                      {t.waitlist.formDescription}
                     </p>
                   </div>
 
                   <div className='flex flex-col gap-2'>
                     <label htmlFor={`${formId}-first-name`} className='text-sm font-medium'>
-                      First name
+                      {t.waitlist.firstName}
                     </label>
                     <input
                       id={`${formId}-first-name`}
                       name='firstName'
                       type='text'
                       autoComplete='given-name'
-                      placeholder='e.g. Amara'
+                      placeholder={t.waitlist.firstNamePlaceholder}
                       maxLength={FIRST_NAME_MAX_LENGTH}
                       required
                       disabled={isSubmitting}
@@ -234,12 +253,12 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
 
                   <div className='flex flex-col gap-2'>
                     <label htmlFor={`${formId}-email`} className='text-sm font-medium'>
-                      Email address
+                      {t.waitlist.email}
                     </label>
                     <div className='relative'>
                       <Mail
                         size={18}
-                        className='pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground'
+                        className='pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted-foreground'
                       />
                       <input
                         id={`${formId}-email`}
@@ -247,18 +266,18 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
                         type='email'
                         autoComplete='email'
                         inputMode='email'
-                        placeholder='you@example.com'
+                        placeholder={t.waitlist.emailPlaceholder}
                         maxLength={EMAIL_MAX_LENGTH}
                         required
                         disabled={isSubmitting}
-                        className={cn(inputClassName, 'pl-11')}
+                        className={cn(inputClassName, 'ps-11')}
                       />
                     </div>
                   </div>
 
                   <div className='flex flex-col gap-2'>
                     <label htmlFor={`${formId}-persona`} className='text-sm font-medium'>
-                      What best describes you?
+                      {t.waitlist.persona}
                     </label>
                     <div className='relative'>
                       <select
@@ -267,20 +286,20 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
                         defaultValue=''
                         required
                         disabled={isSubmitting}
-                        className={cn(inputClassName, 'appearance-none pr-11')}
+                        className={cn(inputClassName, 'appearance-none pe-11')}
                       >
                         <option value='' disabled>
-                          Select an option
+                          {t.waitlist.personaPlaceholder}
                         </option>
-                        {waitlistPersonas.map((persona) => (
-                          <option key={persona.value} value={persona.value}>
-                            {persona.label}
+                        {waitlistPersonaValues.map((value) => (
+                          <option key={value} value={value}>
+                            {t.waitlist.personas[value]}
                           </option>
                         ))}
                       </select>
                       <ChevronDown
                         size={18}
-                        className='pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground'
+                        className='pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-muted-foreground'
                       />
                     </div>
                   </div>
@@ -297,12 +316,12 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
                     />
                   </div>
 
-                  {status === 'error' && errorMessage ? (
+                  {status === 'error' && formError ? (
                     <p
                       role='alert'
                       className='rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive dark:text-red-300'
                     >
-                      {errorMessage}
+                      {getErrorMessage(formError)}
                     </p>
                   ) : null}
 
@@ -315,26 +334,28 @@ export default function WaitlistSection({ variant = 'section' }: WaitlistSection
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 size={18} className='animate-spin' /> Joining…
+                        <Loader2 size={18} className='animate-spin' /> {t.waitlist.submitting}
                       </>
                     ) : (
                       <>
-                        Join the Waitlist <ArrowRight size={18} />
+                        {t.common.joinWaitlist} <ArrowRight size={18} className='rtl:rotate-180' />
                       </>
                     )}
                   </m.button>
 
                   <p className='text-xs leading-relaxed text-muted-foreground'>
-                    By joining the waitlist, you agree to our{' '}
-                    <Link href='/terms' className='font-medium text-primary hover:underline'>
-                      Terms of Service
-                    </Link>{' '}
-                    and to receive emails from Servix OS about our launch and early-access updates.
-                    You can unsubscribe at any time. See our{' '}
-                    <Link href='/privacy' className='font-medium text-primary hover:underline'>
-                      Privacy Policy
-                    </Link>
-                    .
+                    {rich(t.waitlist.consent, {
+                      terms: (text) => (
+                        <Link href='/terms' className='font-medium text-primary hover:underline'>
+                          {text}
+                        </Link>
+                      ),
+                      privacy: (text) => (
+                        <Link href='/privacy' className='font-medium text-primary hover:underline'>
+                          {text}
+                        </Link>
+                      ),
+                    })}
                   </p>
                 </m.form>
               )}

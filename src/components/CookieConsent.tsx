@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useSyncExternalStore } from 'react';
 
+import { bold, rich } from '@/i18n/format';
+import { useI18n } from '@/i18n/LanguageProvider';
 import {
   getCookieConsent,
   setCookieConsent,
@@ -15,6 +17,7 @@ const buttonClassName =
   'flex-1 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-muted';
 
 export default function CookieConsent() {
+  const { t } = useI18n();
   // undefined until hydrated, because the server can't know the visitor's choice.
   const consent = useSyncExternalStore(subscribeToCookieConsent, getCookieConsent, () => undefined);
 
@@ -33,18 +36,13 @@ export default function CookieConsent() {
   return (
     <div
       role='region'
-      aria-label='Cookie consent'
+      aria-label={t.cookieConsent.label}
       className='fixed inset-x-4 bottom-4 z-60 rounded-2xl border bg-card p-5 text-card-foreground shadow-lg md:left-6 md:right-24 md:bottom-6 md:flex md:items-center md:gap-6'
     >
       <p className='text-sm leading-relaxed text-muted-foreground'>
-        <span className='font-semibold text-foreground'>We value your privacy.</span> We use
-        essential storage to keep our site working, such as remembering your theme and cookie
-        preferences. With your permission, we&apos;d also like to use cookies and the Meta Pixel to
-        measure how our advertising performs, which shares information about your visit with Meta.
-        Click Accept to allow this, or Decline to continue without it. You can change your choice
-        at any time from the footer.{' '}
+        {rich(t.cookieConsent.text, { b: bold })}{' '}
         <Link href='/privacy#cookies' className='font-medium text-primary hover:underline'>
-          Learn more
+          {t.cookieConsent.learnMore}
         </Link>
       </p>
       <div className='mt-4 flex shrink-0 gap-3 md:mt-0'>
@@ -53,14 +51,14 @@ export default function CookieConsent() {
           onClick={() => setCookieConsent('denied')}
           className={buttonClassName}
         >
-          Decline
+          {t.cookieConsent.decline}
         </button>
         <button
           type='button'
           onClick={() => setCookieConsent('granted')}
           className={buttonClassName}
         >
-          Accept
+          {t.cookieConsent.accept}
         </button>
       </div>
     </div>
