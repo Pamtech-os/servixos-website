@@ -250,6 +250,8 @@ const pt: Dictionary = {
     perYear: 'ano',
     annualDiscount: '{percent}% de desconto no plano anual',
     mostPopular: 'Mais popular',
+    aiCreditsNote:
+      'Os créditos de IA não usados passam para o mês seguinte. Precisa de mais? Recarregue quando quiser a partir de US$ 10 por 500 créditos.',
     plans: {
       starter: {
         name: 'Starter',
@@ -257,6 +259,7 @@ const pt: Dictionary = {
           'Comece com o essencial: configuração guiada do negócio, acompanhamento de serviços, faturamento e gestão de clientes, com IA integrada.',
         features: [
           'Configuração do negócio com IA',
+          '300 créditos de IA / mês',
           'Gestão de serviços (até 10)',
           'Faturamento (até 10)',
           'Gestão de clientes (até 10)',
@@ -272,6 +275,7 @@ const pt: Dictionary = {
           'Feito para equipes em crescimento: mais automação, preços e contratos mais inteligentes e limites maiores para mais serviços e faturas.',
         features: [
           'Tudo do Starter +',
+          '1.200 créditos de IA / mês',
           'Sugestões da IA (até 50)',
           'Assistente de preços com IA',
           'Gerador de contratos com IA',
@@ -287,6 +291,7 @@ const pt: Dictionary = {
           'Para escalar as operações: uso ilimitado, suporte avançado de IA e fluxos de trabalho otimizados para equipes de alto volume.',
         features: [
           'Tudo do Growth +',
+          '2.500 créditos de IA / mês',
           'Sugestões da IA (ilimitadas)',
           'Faturamento (ilimitado)',
           'Gestão de clientes (ilimitada)',
