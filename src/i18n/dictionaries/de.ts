@@ -250,6 +250,8 @@ const de: Dictionary = {
     perYear: 'Jahr',
     annualDiscount: '{percent} % Rabatt auf den Jahresplan',
     mostPopular: 'Am beliebtesten',
+    aiCreditsNote:
+      'Nicht genutzte KI-Credits werden in den nächsten Monat übertragen. Brauchen Sie mehr? Jederzeit aufladen, ab 10 $ für 500 Credits.',
     plans: {
       starter: {
         name: 'Starter',
@@ -257,6 +259,7 @@ const de: Dictionary = {
           'Starten Sie mit dem Wesentlichen – geführte Unternehmenseinrichtung, Auftragsverwaltung, Rechnungen und Kundenverwaltung mit integrierter KI-Unterstützung.',
         features: [
           'KI-Unternehmenseinrichtung',
+          '300 KI-Credits / Monat',
           'Auftragsverwaltung (bis zu 10)',
           'Rechnungen (bis zu 10)',
           'Kundenverwaltung (bis zu 10)',
@@ -272,6 +275,7 @@ const de: Dictionary = {
           'Für wachsende Teams – mehr Automatisierung, klügere Preise und Verträge und höhere Limits für mehr Aufträge und Rechnungen.',
         features: [
           'Alles aus Starter +',
+          '1.200 KI-Credits / Monat',
           'KI-Vorschläge (bis zu 50)',
           'KI-Preisassistent',
           'KI-Vertragsgenerator',
@@ -287,6 +291,7 @@ const de: Dictionary = {
           'Für Skalierung und Betrieb – unbegrenzte Nutzung, erweiterte KI-Unterstützung und schlanke Abläufe für Teams mit hohem Volumen.',
         features: [
           'Alles aus Growth +',
+          '2.500 KI-Credits / Monat',
           'KI-Vorschläge (unbegrenzt)',
           'Rechnungen (unbegrenzt)',
           'Kundenverwaltung (unbegrenzt)',

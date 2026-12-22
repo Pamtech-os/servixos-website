@@ -249,6 +249,8 @@ const ig: Dictionary = {
     perYear: 'afọ',
     annualDiscount: 'Mbelata {percent}% na atụmatụ afọ',
     mostPopular: 'Nke kachasị ewu ewu',
+    aiCreditsNote:
+      'Kredit AI ị na-ejighị na-aga n’ọnwa na-esote. Ịchọrọ karịa? Tinye ọzọ mgbe ọ bụla site na $10 maka kredit 500.',
     plans: {
       starter: {
         name: 'Starter',
@@ -256,6 +258,7 @@ const ig: Dictionary = {
           'Malite na ihe ndị dị mkpa: nhazi azụmahịa nwere nduzi, nsoro ọrụ, akwụkwọ ụgwọ, na njikwa ndị ahịa, ya na enyemaka AI dị n’ime ya.',
         features: [
           'Nhazi Azụmahịa site na AI',
+          'Kredit AI 300 / ọnwa',
           'Njikwa Ọrụ (ruo 10)',
           'Akwụkwọ Ụgwọ (ruo 10)',
           'Njikwa Ndị Ahịa (ruo 10)',
@@ -271,6 +274,7 @@ const ig: Dictionary = {
           'E wuru ya maka otu na-eto eto: akpaaka ọzọ, ọnụahịa na nkwekọrịta ka mma, na oke dị elu iji jikwaa ọrụ na akwụkwọ ụgwọ ọzọ.',
         features: [
           'Ihe niile dị na Starter +',
+          'Kredit AI 1,200 / ọnwa',
           'Ndụmọdụ AI (ruo 50)',
           'Onye Enyemaka Ọnụahịa AI',
           'Onye Nmepụta Nkwekọrịta AI',
@@ -286,6 +290,7 @@ const ig: Dictionary = {
           'Maka mgbasawanye na ọrụ: ojiji na-enweghị oke, enyemaka AI dị elu, na usoro ọrụ dị nhazi maka otu nwere ọtụtụ ọrụ.',
         features: [
           'Ihe niile dị na Growth +',
+          'Kredit AI 2,500 / ọnwa',
           'Ndụmọdụ AI (enweghị oke)',
           'Akwụkwọ Ụgwọ (enweghị oke)',
           'Njikwa Ndị Ahịa (enweghị oke)',

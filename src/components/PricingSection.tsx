@@ -180,6 +180,10 @@ export default function PricingSection() {
             );
           })}
         </div>
+
+        <p className='mx-auto mt-10 max-w-2xl text-center text-sm text-muted-foreground'>
+          {t.pricing.aiCreditsNote}
+        </p>
       </div>
     </section>
   );

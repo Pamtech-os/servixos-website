@@ -249,6 +249,8 @@ const ha: Dictionary = {
     perYear: 'shekara',
     annualDiscount: 'Rangwamen {percent}% kan tsarin shekara',
     mostPopular: 'Mafi shahara',
+    aiCreditsNote:
+      'Kiredit na AI da ba a yi amfani da su ba suna wucewa zuwa wata mai zuwa. Kana bukatar ƙari? Ƙara a kowane lokaci daga $10 don kiredit 500.',
     plans: {
       starter: {
         name: 'Starter',
@@ -256,6 +258,7 @@ const ha: Dictionary = {
           'Fara da muhimman abubuwa: kafa kasuwanci tare da jagora, bibiyar ayyuka, rasitai, da gudanar da abokan ciniki, tare da taimakon AI a ciki.',
         features: [
           'Kafa Kasuwanci da AI',
+          'Kiredit na AI 300 / wata',
           'Gudanar da Ayyuka (har zuwa 10)',
           'Rasitai (har zuwa 10)',
           'Gudanar da Abokan Ciniki (har zuwa 10)',
@@ -271,6 +274,7 @@ const ha: Dictionary = {
           'An gina shi don ƙungiyoyi masu girma: ƙarin aiki da kai, farashi da kwangiloli masu wayo, da iyakoki mafi girma don ƙarin ayyuka da rasitai.',
         features: [
           'Duk abin da ke cikin Starter +',
+          'Kiredit na AI 1,200 / wata',
           'Shawarwarin AI (har zuwa 50)',
           'Mataimakin Farashi na AI',
           'Mai Ƙirƙirar Kwangila na AI',
@@ -286,6 +290,7 @@ const ha: Dictionary = {
           'Don faɗaɗa da gudanarwa: amfani mara iyaka, taimakon AI na ci gaba, da hanyoyin aiki masu sauƙi don ƙungiyoyi masu yawan aiki.',
         features: [
           'Duk abin da ke cikin Growth +',
+          'Kiredit na AI 2,500 / wata',
           'Shawarwarin AI (mara iyaka)',
           'Rasitai (mara iyaka)',
           'Gudanar da Abokan Ciniki (mara iyaka)',
