@@ -226,12 +226,15 @@ const zh: Dictionary = {
     perYear: '年',
     annualDiscount: '年度方案优惠 {percent}%',
     mostPopular: '最受欢迎',
+    aiCreditsNote:
+      '未用完的 AI 积分可结转到下个月。需要更多？随时充值，10 美元起可得 500 个积分。',
     plans: {
       starter: {
         name: 'Starter',
         description: '从基础功能开始——引导式业务设置、工作跟踪、开票和客户管理，并内置 AI 辅助。',
         features: [
           'AI 业务设置',
+          '每月 300 个 AI 积分',
           '工作管理（最多 10 个）',
           '开票（最多 10 张）',
           '客户管理（最多 10 位）',
@@ -247,6 +250,7 @@ const zh: Dictionary = {
           '为成长中的团队打造——更多自动化、更智能的定价和合同，以及更高的额度，处理更多工作和发票。',
         features: [
           '包含 Starter 全部功能 +',
+          '每月 1,200 个 AI 积分',
           'AI 建议（最多 50 条）',
           'AI 定价助手',
           'AI 合同生成器',
@@ -261,6 +265,7 @@ const zh: Dictionary = {
         description: '面向规模化运营——无限使用、高级 AI 支持，以及为高业务量团队优化的工作流程。',
         features: [
           '包含 Growth 全部功能 +',
+          '每月 2,500 个 AI 积分',
           'AI 建议（无限）',
           '开票（无限）',
           '客户管理（无限）',

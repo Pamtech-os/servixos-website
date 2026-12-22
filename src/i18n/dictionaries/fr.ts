@@ -250,6 +250,8 @@ const fr: Dictionary = {
     perYear: 'an',
     annualDiscount: '{percent} % de réduction sur l’offre annuelle',
     mostPopular: 'Le plus populaire',
+    aiCreditsNote:
+      'Les crédits IA non utilisés sont reportés au mois suivant. Besoin de plus ? Rechargez à tout moment, à partir de 10 $ pour 500 crédits.',
     plans: {
       starter: {
         name: 'Starter',
@@ -257,6 +259,7 @@ const fr: Dictionary = {
           'Démarrez avec l’essentiel : création d’entreprise guidée, suivi des missions, facturation et gestion des clients, avec l’IA intégrée.',
         features: [
           'Création d’entreprise par l’IA',
+          '300 crédits IA / mois',
           'Gestion des missions (jusqu’à 10)',
           'Facturation (jusqu’à 10)',
           'Gestion des clients (jusqu’à 10)',
@@ -272,6 +275,7 @@ const fr: Dictionary = {
           'Pour les équipes en croissance : plus d’automatisation, des prix et contrats plus intelligents, et des limites plus élevées pour plus de missions et de factures.',
         features: [
           'Tout le contenu de Starter +',
+          '1 200 crédits IA / mois',
           'Suggestions IA (jusqu’à 50)',
           'Assistant de tarification IA',
           'Générateur de contrats IA',
@@ -287,6 +291,7 @@ const fr: Dictionary = {
           'Pour passer à l’échelle : usage illimité, assistance IA avancée et processus simplifiés pour les équipes à fort volume.',
         features: [
           'Tout le contenu de Growth +',
+          '2 500 crédits IA / mois',
           'Suggestions IA (illimitées)',
           'Facturation (illimitée)',
           'Gestion des clients (illimitée)',

@@ -248,6 +248,8 @@ const yo: Dictionary = {
     perYear: 'ọdún',
     annualDiscount: 'Ẹ̀dínwó {percent}% lórí ètò ọdọọdún',
     mostPopular: 'Èyí tí ó gbajúmọ̀ jù',
+    aiCreditsNote:
+      'Kírẹ́díìtì AI tí o kò lò yóò kọjá sí oṣù tó ń bọ̀. Ṣé o nílò sí i? Ra àfikún nígbàkúgbà láti $10 fún kírẹ́díìtì 500.',
     plans: {
       starter: {
         name: 'Starter',
@@ -255,6 +257,7 @@ const yo: Dictionary = {
           'Bẹ̀rẹ̀ pẹ̀lú àwọn ohun pàtàkì: ìṣètò iṣẹ́ òwò pẹ̀lú ìtọ́sọ́nà, títọpa iṣẹ́, ìwé-owó, àti ìṣàkóso oníbàárà, pẹ̀lú ìrànlọ́wọ́ AI tó wà nínú rẹ̀.',
         features: [
           'Ìṣètò Iṣẹ́ Òwò pẹ̀lú AI',
+          'Kírẹ́díìtì AI 300 / oṣù',
           'Ìṣàkóso Iṣẹ́ (tó 10)',
           'Ìwé-owó (tó 10)',
           'Ìṣàkóso Oníbàárà (tó 10)',
@@ -270,6 +273,7 @@ const yo: Dictionary = {
           'Fún àwọn ẹgbẹ́ tó ń dàgbà: iṣẹ́-ẹ̀rọ púpọ̀ sí i, iye owó àti àdéhùn tó gbọ́n jù, àti ààlà tó ga jù láti ṣe iṣẹ́ àti ìwé-owó púpọ̀ sí i.',
         features: [
           'Gbogbo ohun tó wà nínú Starter +',
+          'Kírẹ́díìtì AI 1,200 / oṣù',
           'Ìmọ̀ràn AI (tó 50)',
           'Olùrànlọ́wọ́ Iye Owó AI',
           'Ẹ̀rọ Ìkọ Àdéhùn AI',
@@ -285,6 +289,7 @@ const yo: Dictionary = {
           'Fún ìfẹ̀sí àti iṣẹ́ ńlá: ìlò láìní ààlà, ìrànlọ́wọ́ AI tó ga, àti ìlànà iṣẹ́ tó rọrùn fún àwọn ẹgbẹ́ tó ní iṣẹ́ púpọ̀.',
         features: [
           'Gbogbo ohun tó wà nínú Growth +',
+          'Kírẹ́díìtì AI 2,500 / oṣù',
           'Ìmọ̀ràn AI (láìní ààlà)',
           'Ìwé-owó (láìní ààlà)',
           'Ìṣàkóso Oníbàárà (láìní ààlà)',

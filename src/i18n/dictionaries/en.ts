@@ -252,6 +252,8 @@ const en = {
     perYear: 'year',
     annualDiscount: '{percent}% off annual plan',
     mostPopular: 'Most Popular',
+    aiCreditsNote:
+      'Unused AI credits roll over to the next month. Need more? Top up anytime from $10 for 500 credits.',
     plans: {
       starter: {
         name: 'Starter',
@@ -259,6 +261,7 @@ const en = {
           'Launch with the essentials-guided business setup, job tracking, invoicing, and client management with built-in AI assistance.',
         features: [
           'AI Business Setup',
+          '300 AI credits / month',
           'Jobs Management (up to 10)',
           'Invoicing (up to 10)',
           'Client Management (up to 10)',
@@ -274,6 +277,7 @@ const en = {
           'Built for growing teams-unlock more automation, smarter pricing and contracts, and higher limits to run more jobs and invoices.',
         features: [
           'Everything in Starter +',
+          '1,200 AI credits / month',
           'AI Suggestions (up to 50)',
           'AI Pricing Assistant',
           'AI Contract Generator',
@@ -289,6 +293,7 @@ const en = {
           'For scale and operations-unlimited usage, advanced AI support, and streamlined workflows built for high-volume teams.',
         features: [
           'Everything in Growth +',
+          '2,500 AI credits / month',
           'AI Suggestions (unlimited)',
           'Invoicing (unlimited)',
           'Client Management (unlimited)',
