@@ -15,7 +15,12 @@ const fr: Dictionary = {
   common: {
     joinWaitlist: 'Rejoindre la liste d’attente',
     logoAlt: 'Logo Servix OS',
-    toggleTheme: 'Changer de thème',
+    theme: {
+      label: 'Thème',
+      light: 'Clair',
+      dark: 'Sombre',
+      system: 'Système',
+    },
     toggleMenu: 'Ouvrir ou fermer le menu',
     scrollToTop: 'Remonter en haut',
     language: 'Langue',

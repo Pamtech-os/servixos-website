@@ -15,7 +15,12 @@ const yo: Dictionary = {
   common: {
     joinWaitlist: 'Darapọ̀ mọ́ Àkójọ Ìdúró',
     logoAlt: 'Àmì Servix OS',
-    toggleTheme: 'Yí àwọ̀ ojú-ìwé padà',
+    theme: {
+      label: 'Àwọ̀ ojú-ìwé',
+      light: 'Ìmọ́lẹ̀',
+      dark: 'Òkùnkùn',
+      system: 'Ti ẹ̀rọ',
+    },
     toggleMenu: 'Ṣí tàbí pa àkójọ àṣàyàn',
     scrollToTop: 'Padà sí òkè',
     language: 'Èdè',
