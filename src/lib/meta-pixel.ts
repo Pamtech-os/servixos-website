@@ -1,24 +1,22 @@
 import { getCookieConsent } from '@/lib/cookie-consent';
 
+type Fbq = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  push: Fbq;
+  loaded: boolean;
+  version: string;
+};
+
 declare global {
   interface Window {
-    fbq?: (command: 'track' | 'consent', value: string) => void;
+    fbq?: Fbq;
+    _fbq?: Fbq;
   }
 }
 
 // Unset outside production so local and preview traffic stays out of the ad data.
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-
-const metaPixelScript = `!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '${META_PIXEL_ID}');
-fbq('track', 'PageView');`;
 
 export function enableMetaPixel() {
   if (!META_PIXEL_ID) return;
@@ -29,9 +27,26 @@ export function enableMetaPixel() {
     return;
   }
 
+  // Meta's standard snippet, run from this bundle rather than as inline script text,
+  // which the Content-Security-Policy blocks. Calls queue until fbevents.js loads.
+  const fbq = function (...args: unknown[]) {
+    if (fbq.callMethod) fbq.callMethod(...args);
+    else fbq.queue.push(args);
+  } as Fbq;
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = '2.0';
+  fbq.queue = [];
+  window.fbq = fbq;
+  window._fbq ??= fbq;
+
   const script = document.createElement('script');
-  script.text = metaPixelScript;
+  script.async = true;
+  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
   document.head.appendChild(script);
+
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
 }
 
 export function disableMetaPixel() {
