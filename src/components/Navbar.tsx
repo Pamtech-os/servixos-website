@@ -4,13 +4,14 @@ import type { MouseEvent } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import * as m from 'framer-motion/m';
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import servixLogo from '@/assets/servix-logo.png';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { navLinks } from '@/content/home';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { useScrollThreshold } from '@/hooks/use-scroll-threshold';
@@ -37,14 +38,6 @@ export default function Navbar() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen]);
-
-  // Theme declaration
-  const toggleTheme = () => {
-    const isDark = document.documentElement.classList.contains('dark');
-    const next = !isDark;
-    document.documentElement.classList.toggle('dark', next);
-    localStorage.setItem('theme', next ? 'dark' : 'light');
-  };
 
   const getHeaderOffset = () => {
     const header = document.querySelector('[data-site-header="true"]');
@@ -128,15 +121,7 @@ export default function Navbar() {
           ))}
           <div className='flex items-center gap-1'>
             <LanguageSwitcher />
-            <button
-              type='button'
-              onClick={toggleTheme}
-              aria-label={t.common.toggleTheme}
-              className='rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
-            >
-              <Sun size={18} className='hidden dark:block' />
-              <Moon size={18} className='block dark:hidden' />
-            </button>
+            <ThemeSwitcher />
           </div>
           <a
             href='#waitlist'
@@ -149,15 +134,7 @@ export default function Navbar() {
 
         <div className='flex items-center gap-1 lg:hidden'>
           <LanguageSwitcher />
-          <button
-            type='button'
-            onClick={toggleTheme}
-            aria-label={t.common.toggleTheme}
-            className='rounded-full p-2 text-muted-foreground'
-          >
-            <Sun size={18} className='hidden dark:block' />
-            <Moon size={18} className='block dark:hidden' />
-          </button>
+          <ThemeSwitcher />
           <button
             type='button'
             onClick={() => setIsOpen((prev) => !prev)}

@@ -14,7 +14,12 @@ const zh: Dictionary = {
   common: {
     joinWaitlist: '加入候补名单',
     logoAlt: 'Servix OS 标志',
-    toggleTheme: '切换主题',
+    theme: {
+      label: '主题',
+      light: '浅色',
+      dark: '深色',
+      system: '跟随系统',
+    },
     toggleMenu: '打开或关闭菜单',
     scrollToTop: '返回顶部',
     language: '语言',

@@ -15,7 +15,12 @@ const ha: Dictionary = {
   common: {
     joinWaitlist: 'Shiga Jerin Jira',
     logoAlt: 'Tambarin Servix OS',
-    toggleTheme: 'Sauya launin shafi',
+    theme: {
+      label: 'Launin shafi',
+      light: 'Haske',
+      dark: 'Duhu',
+      system: "Na na'ura",
+    },
     toggleMenu: 'Buɗe ko rufe menu',
     scrollToTop: 'Koma sama',
     language: 'Harshe',
