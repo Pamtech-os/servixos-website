@@ -20,7 +20,12 @@ const en = {
   common: {
     joinWaitlist: 'Join the Waitlist',
     logoAlt: 'Servix OS Logo',
-    toggleTheme: 'Toggle theme',
+    theme: {
+      label: 'Theme',
+      light: 'Light',
+      dark: 'Dark',
+      system: 'System',
+    },
     toggleMenu: 'Toggle menu',
     scrollToTop: 'Scroll to top',
     language: 'Language',

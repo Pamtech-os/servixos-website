@@ -15,7 +15,12 @@ const de: Dictionary = {
   common: {
     joinWaitlist: 'Auf die Warteliste',
     logoAlt: 'Servix OS Logo',
-    toggleTheme: 'Design wechseln',
+    theme: {
+      label: 'Design',
+      light: 'Hell',
+      dark: 'Dunkel',
+      system: 'System',
+    },
     toggleMenu: 'Menü öffnen oder schließen',
     scrollToTop: 'Nach oben scrollen',
     language: 'Sprache',

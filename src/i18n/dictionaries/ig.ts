@@ -15,7 +15,12 @@ const ig: Dictionary = {
   common: {
     joinWaitlist: 'Banye na Ndepụta Nchere',
     logoAlt: 'Akara Servix OS',
-    toggleTheme: 'Gbanwee agba ibe',
+    theme: {
+      label: 'Agba ibe',
+      light: 'Ìhè',
+      dark: 'Ọchịchịrị',
+      system: 'Nke ngwaọrụ',
+    },
     toggleMenu: 'Mepee ma ọ bụ mechie menu',
     scrollToTop: 'Laghachi n’elu',
     language: 'Asụsụ',

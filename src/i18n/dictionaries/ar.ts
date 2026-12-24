@@ -15,7 +15,12 @@ const ar: Dictionary = {
   common: {
     joinWaitlist: 'انضم إلى قائمة الانتظار',
     logoAlt: 'شعار Servix OS',
-    toggleTheme: 'تبديل المظهر',
+    theme: {
+      label: 'المظهر',
+      light: 'فاتح',
+      dark: 'داكن',
+      system: 'النظام',
+    },
     toggleMenu: 'فتح القائمة أو إغلاقها',
     scrollToTop: 'العودة إلى الأعلى',
     language: 'اللغة',
