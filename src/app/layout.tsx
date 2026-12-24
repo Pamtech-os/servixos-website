@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { DM_Sans, Space_Grotesk } from 'next/font/google';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
@@ -116,6 +117,8 @@ export default async function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   const { locale, t } = await getI18n();
   const { htmlLang, dir } = localeInfo[locale];
+  // Set by src/proxy.ts so this inline script passes the Content-Security-Policy.
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
 
   return (
     <html
@@ -128,6 +131,7 @@ export default async function RootLayout({
         <Script
           id='theme-init'
           strategy='beforeInteractive'
+          nonce={nonce}
           dangerouslySetInnerHTML={{ __html: themeInitializerScript }}
         />
         <LanguageProvider locale={locale} dictionary={toClientDictionary(t)}>
