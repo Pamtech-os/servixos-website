@@ -20,6 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t.waitlist.ogTitle,
       description: t.waitlist.ogDescription,
       url: '/waitlist',
+      // This object replaces the layout's, so the shared preview image is named again here.
+      images: ['/opengraph-image.jpg'],
     },
   };
 }
